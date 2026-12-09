@@ -1,85 +1,405 @@
-# Pharmaceutical Vial Inventory Risk & Decision Support
+# Pharmaceutical Inventory Intelligence
 
-Th project is concept for a hypothetical pharmaceutical distributor supplying hospitals, pharmacies and retailers. All data are synthetic. The aim is to identify vial shortage and excess allocation (potential return) risks and estimate future vial requirements.
+### Machine Learning | Risk Analytics | Bayesian Decision Support
 
-## Run the academic experiment
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)
+![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-222222?style=for-the-badge&logo=github&logoColor=white)
 
-Open the project root in VS Code. On macOS:
+[**Live Interactive Dashboard**](https://amisha0607.github.io/Pharmaceutical-Vial-Inventory-Planning-and-Risk-Sensitive-Classification/dashboard/)
+
+---
+
+## Overview
+
+An end-to-end machine learning and decision-support framework designed to address pharmaceutical inventory planning challenges.
+
+The project combines predictive analytics, Bayesian Decision Theory, demand forecasting, and interactive scenario analysis to identify inventory risks and support informed allocation decisions.
+
+The framework models a hypothetical pharmaceutical distributor supplying hospitals, pharmacies, and retailers, using synthetically generated data to simulate demand and inventory behavior.
+
+## Business Problem
+
+Pharmaceutical inventory management requires balancing product availability with the risk of excessive inventory.
+
+- **Under-allocation:** Insufficient inventory may lead to medicine shortages.
+- **Over-allocation:** Excess inventory may result in unused products, expiration, and potential returns.
+- **Balanced allocation:** Maintaining inventory within acceptable demand coverage levels.
+
+Traditional predictive models focus primarily on classification accuracy. However, the operational consequences of incorrect predictions are not always equal.
+
+This project explores how machine learning can incorporate these differences to support risk-sensitive business decisions.
+
+## Project Objectives
+
+- Predict inventory risk before actual demand is realized.
+- Compare multiple machine learning approaches.
+- Incorporate asymmetric operational penalties into classification decisions.
+- Estimate future pharmaceutical vial requirements.
+- Evaluate alternative inventory allocation scenarios.
+- Translate analytical findings into actionable business insights.
+
+## Solution Architecture
+
+```mermaid
+flowchart TD
+    A[Synthetic Demand and Allocation Data] --> B[Data Processing]
+    B --> C[Feature Engineering]
+    C --> D[Machine Learning Models]
+
+    D --> E[Logistic Regression]
+    D --> F[Support Vector Machine]
+    D --> G[Random Forest]
+
+    E --> H[Class Probability Estimation]
+    F --> H
+    G --> H
+
+    H --> I[MAP Classification]
+    H --> J[Minimum Expected Bayes Risk]
+
+    I --> K[Model Evaluation]
+    J --> K
+
+    A --> L[Demand Forecasting]
+
+    K --> M[Decision Support]
+    L --> M
+
+    M --> N[Interactive Dashboard]
+    N --> O[Inventory What-If Analysis]
+```
+
+## Methodology
+
+### 1. Synthetic Data Generation
+
+A controlled data-generation framework simulates pharmaceutical demand and inventory allocation across therapeutic product categories.
+
+The simulation incorporates:
+
+- Category-specific demand patterns
+- Seasonal demand fluctuations
+- Long-term demand growth
+- Random demand variability
+- Historical consumption patterns
+- Inventory allocation uncertainty
+
+All data used in this project are synthetic and do not represent confidential pharmaceutical or patient information.
+
+### 2. Feature Engineering
+
+Historical demand and inventory information are transformed into predictive features.
+
+| Feature Group | Description |
+| --- | --- |
+| Lag Features | Historical demand at multiple time intervals |
+| Rolling Statistics | Recent demand trends and variability |
+| Seasonal Features | Cyclical representation of annual demand patterns |
+| Inventory Features | Planned inventory allocation |
+| Relative Allocation | Inventory allocation compared with historical demand |
+
+Chronological data partitioning is used to preserve the temporal structure of the problem and prevent future information from influencing model training.
+
+### 3. Inventory Risk Classification
+
+Inventory allocation is classified into five risk categories.
+
+| Risk Category | Business Interpretation | Indicative Action |
+| --- | --- | --- |
+| Critical Shortage | Significant under-allocation | Review expedited replenishment |
+| Potential Shortage | Insufficient inventory buffer | Review buffer increase |
+| Balanced Allocation | Acceptable demand coverage | Maintain planned allocation |
+| Potential Return Risk | Moderate excess inventory | Review redistribution |
+| High Return Risk | Significant over-allocation | Review further shipments |
+
+These classifications provide a structured approach to identifying inventory exposure and reviewing potential operational responses.
+
+### 4. Machine Learning Models
+
+Three supervised learning approaches are implemented and evaluated.
+
+| Model | Approach | Purpose |
+| --- | --- | --- |
+| Multinomial Logistic Regression | Linear probabilistic classification with Elastic Net regularization | Interpretable predictive baseline |
+| Support Vector Machine | Nonlinear classification using an RBF kernel | Capture complex feature relationships |
+| Random Forest | Ensemble of randomized decision trees | Model nonlinear interactions and evaluate feature importance |
+
+The workflow includes feature preprocessing, hyperparameter selection, probability estimation, and held-out performance evaluation.
+
+### 5. Bayesian Decision Theory
+
+The primary experimental component investigates cost-sensitive classification.
+
+Conventional Maximum A Posteriori (MAP) classification selects the most probable risk category.
+
+Minimum Expected Bayes Risk instead considers both the probability of each outcome and the consequences of making an incorrect decision.
+
+The expected risk of a decision is defined as:
+
+$$
+R(i \mid x) = \sum_j L(i,j)P(C_j \mid x)
+$$
+
+Where:
+
+- $L(i,j)$ represents the penalty for predicting class $i$ when the actual class is $j$.
+- $P(C_j \mid x)$ represents the estimated probability of class $j$.
+
+The project introduces an asymmetric loss function that assigns greater penalties to decisions that underestimate shortage severity.
+
+Both decision rules are evaluated using identical trained classifiers, isolating the effect of cost-sensitive decision-making.
+
+### 6. Experimental Evaluation
+
+The experimental framework evaluates models beyond conventional prediction accuracy.
+
+Evaluation criteria include:
+
+- Classification accuracy
+- Macro F1 score
+- Critical-shortage recall
+- Confusion matrices
+- Mean operational penalty
+- Feature importance
+- Penalty sensitivity analysis
+
+The sensitivity experiment investigates how changing the relative importance of shortage prevention affects classification accuracy, risk detection, and simulated operational penalties.
+
+### 7. Demand Forecasting
+
+A separate forecasting component estimates future pharmaceutical vial requirements using historical demand patterns.
+
+Forecasting approaches include:
+
+- Seasonal naive forecasting
+- Rolling-average forecasting
+
+Historical backtesting is performed using Mean Absolute Error (MAE) and Weighted Absolute Percentage Error (WAPE).
+
+Forecasts provide indicative demand requirements rather than optimized shipment or purchasing decisions.
+
+---
+
+## Key Findings
+
+- Cost-sensitive classification can reduce simulated operational penalties compared with conventional probability-based classification.
+- Higher classification accuracy does not necessarily produce better decisions under asymmetric loss.
+- Historical demand and relative inventory allocation are important predictors of inventory risk.
+- Increasing shortage penalties can improve shortage detection at the expense of overall accuracy.
+- Simpler forecasting and classification methods provide useful baselines before introducing more complex approaches.
+
+Detailed experimental outputs, evaluation metrics, and analytical figures are available in the [`results/`](results/) directory.
+
+---
+
+## Interactive Decision-Support Dashboard
+
+The project includes a standalone interactive dashboard that translates analytical outputs into business-oriented insights.
+
+### Portfolio Overview
+
+- Historical demand and inventory trends
+- Inventory coverage and fulfillment analysis
+- Potential shortage and return exposure
+- Future demand projections
+- Year, period, and therapeutic category filters
+
+### Model Performance
+
+- Comparative classifier performance
+- Confusion matrix analysis
+- Hyperparameter evaluation
+- Feature importance
+- Forecasting performance
+
+### Bayesian Experiment
+
+- Class probability exploration
+- MAP and Bayesian decision comparison
+- Interactive penalty adjustment
+- Expected-risk analysis
+- Recommended operational actions
+
+### Inventory What-If Analysis
+
+- Current versus revised inventory allocation
+- Adjustable shipment quantities
+- Suggested operational responses
+- Before-and-after KPI comparison
+- Estimated shortage and excess inventory exposure
+
+The what-if analysis is a rule-based simulation designed to support scenario exploration rather than an inventory optimization algorithm.
+
+**[Explore the Live Dashboard](https://amisha0607.github.io/Pharmaceutical-Vial-Inventory-Planning-and-Risk-Sensitive-Classification/dashboard/)**
+
+---
+
+## Technology Stack
+
+| Technology | Application |
+| --- | --- |
+| Python | Core analytical implementation |
+| NumPy | Numerical computations |
+| Pandas | Data processing and feature engineering |
+| Scikit-Learn | Machine learning and model evaluation |
+| Matplotlib | Experimental visualization |
+| HTML, CSS, JavaScript | Interactive dashboard |
+| GitHub Pages | Static dashboard deployment |
+| Git | Version control |
+
+## Project Structure
+
+```text
+Pharmaceutical-Inventory-Planning/
+│
+├── main.py
+├── forecast.py
+├── requirements.txt
+├── README.md
+│
+├── data/
+│   ├── synthetic_inventory.csv
+│   ├── ml_dataset.csv
+│   ├── planning_daily.csv
+│   └── planning_monthly.csv
+│
+├── results/
+│   ├── Classification Metrics
+│   ├── Model Predictions
+│   ├── Sensitivity Analysis
+│   ├── Forecast Evaluation
+│   └── Analytical Figures
+│
+├── dashboard/
+│   ├── build_dashboard.py
+│   ├── dashboard_template.html
+│   ├── dashboard.html
+│   └── index.html
+│
+└── documentation/
+    └── report_update.md
+```
+
+The core machine learning workflow operates independently of the dashboard, allowing the experiments to be reproduced without running the visualization layer.
+
+---
+
+## Getting Started
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/Amisha0607/Pharmaceutical-Vial-Inventory-Planning-and-Risk-Sensitive-Classification.git
+cd Pharmaceutical-Vial-Inventory-Planning-and-Risk-Sensitive-Classification
+```
+
+### Configure the Python Environment
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+```
+
+### Run the Machine Learning Workflow
+
+```bash
 python main.py
 ```
 
-The ML workflow runs independently of the dashboard. It generates the source and feature datasets, planning data, model evaluations, forecasting results and figures in `data/` and `results/`.
+This generates the synthetic dataset, processed features, classification results, Bayesian experiments, forecasting outputs, and analytical figures.
 
-## Optional dashboard
+### Run the Dashboard Locally
 
-Open the bundled dashboard without retraining or installing dependencies:
+The bundled dashboard can be opened without retraining the models.
 
 ```bash
 open dashboard/index.html
 ```
 
-To refresh the dashboard after rerunning the experiment, execute the following from the project root (with the virtual environment active):
+Alternatively, launch a local server:
+
+```bash
+python3 -m http.server 8000
+```
+
+Navigate to:
+
+```text
+http://localhost:8000/dashboard/
+```
+
+### Rebuild the Dashboard
+
+After regenerating the analytical outputs:
 
 ```bash
 python dashboard/build_dashboard.py
-open dashboard/index.html
 ```
 
-The dashboard build generates `data/planning_monthly.csv` and both self-contained HTML entry points inside `dashboard/`. If local-file access is restricted, run `python3 -m http.server 8000` from the project root and visit `http://localhost:8000/dashboard/`.
+The dashboard is self-contained and does not require a backend server, database connection, or external API key.
 
-### Publish on GitHub Pages
+---
 
-Upload the contents of the project folder to a repository root. In Settings → Pages, select Deploy from a branch, `main`, and `/ (root)`. The live dashboard URL is `https://USERNAME.github.io/REPOSITORY/dashboard/`. The root README provides a [dashboard link](dashboard/index.html); on GitHub Pages use the `/dashboard/` URL. No backend or API key is required. Do not publish a report containing your university email.
+## Business Applications
 
-## Data and chronological experiment
+The framework demonstrates potential applications across:
 
-- Synthetic history: 2020 through December 6, 2026 (completed weekly records). Eight therapeutic categories; 2,896 records, 2,800 ML-ready after lag preparation.
-- Training: 2020–2024 (1,992); validation: 2025 (416); test: 2026 through December 6 (392). All three classifiers use the original ten historical/known-stock features, five risk classes and asymmetric loss. Validation tunes C or tree depth; held-out test data are not used for training.
-- For calendar reporting, weekly integer quantities are distributed over seven days, and dates before Jan 1, 2020 are excluded. Dec 7–8 are separately simulated partial-week records used only for reporting. These daily values are not independently observed transactions.
-- Forecast origin: December 8, 2026. Forecast period: December 9–31, 2026 and January–March 2027, using demand from 52 weeks earlier, frozen at the last completed week. Forecast weekly totals are prorated to calendar days. Planned shipments equal the forecast point estimate, not optimized purchase orders. No future actual stock, shortages, returns or fill rates are invented.
+- Pharmaceutical supply chain analytics
+- Inventory risk management
+- Demand planning
+- Distribution and replenishment planning
+- Predictive business intelligence
+- Cost-sensitive decision-making
+- Operational scenario analysis
 
-## Updated results (bundled run)
+## Limitations
 
-| Model | MAP accuracy | Bayes accuracy | MAP cost | Bayes cost | Cost reduction |
-|---|---:|---:|---:|---:|---:|
-| Logistic Regression | 56.63% | 50.00% | 1.041 | 0.788 | 24.26% |
-| RBF SVM | 56.38% | 50.77% | 1.074 | 0.801 | 25.42% |
-| Random Forest | 54.85% | 43.88% | 1.176 | 1.061 | 9.76% |
+This project is a proof of concept built using synthetic data.
 
-Default shortage multiplier = 3. Logistic Regression has highest MAP accuracy and lowest Bayes penalty. SVM has the greatest relative penalty reduction. Costs are illustrative units, not measured financial savings. Accuracy and costs refer to 392 completed held-out observations per classifier, not future forecasts.
+Operational penalties represent illustrative loss values rather than actual financial costs. Excess allocation is used as a proxy for potential returns, not confirmed product returns.
 
-Demand forecasting is a separate simple seasonal naive baseline, not a classifier output. In a one-week-ahead 2026 backtest (392 observations), seasonal naive MAE = 34.49 vials, WAPE = 11.53%; trailing four-week mean MAE = 27.96, WAPE = 9.35%. The latter has lower error in this run; the seasonal naive forecast remains an illustrative seasonal multi-month benchmark. These results do not validate the multi-month horizon or establish forecast confidence intervals.
+The current framework does not explicitly model individual customer inventories, product expiration dates, replenishment lead times, or supply capacity constraints.
 
-Forecast across eight categories: **7,892 vials for Dec 9–31, 2026; 30,757 vials for Jan–Mar 2027**. Observed simulated 2026 through Dec 8: demand 116,938; allocation 124,012; fill rate 92.0%; unmet 9,411; excess 16,485. Excess is a potential return proxy, not actual returned vials. There are no individual customer records, lead times, batch expiry, inventory carryover, or optimized supply decisions.
+Validation using real operational data would be required before production deployment.
 
-## Project structure
+## Future Enhancements
 
-```text
-Pharma_Vial_Inventory_Project/
-├── main.py                    # Main ML experiment
-├── forecast.py                # Demand forecast and backtest
-├── requirements.txt           # Python dependencies
-├── README.md
-├── data/                      # Source and derived CSV datasets
-├── results/                   # Metrics, predictions and figures
-├── dashboard/                 # Optional presentation layer
-│   ├── build_dashboard.py
-│   ├── dashboard_template.html
-│   ├── dashboard.html
-│   └── index.html
-└── documentation/             # Supporting report notes
-    ├── report_update.md
-```
+Potential extensions include:
 
-The hidden `.gitignore` and `.nojekyll` files support GitHub publishing. The model and forecast implementations are unchanged from the MultiYear edition. The documentation files are supporting notes, not a final submission report.
+- Customer-level demand and inventory modeling
+- Regional and epidemiological demand indicators
+- Product expiration and batch-level inventory tracking
+- Supplier reliability and replenishment lead times
+- Historical customer return behavior
+- Market and competitor dynamics
+- Probability calibration and model robustness analysis
+- Advanced forecasting with uncertainty estimation
+- Financially calibrated operational loss functions
+- Constrained inventory and shipment optimization
 
-The original Python workflow was tested previously. In this restructured edition, the dashboard builder was updated to locate the project data and write its HTML inside the dashboard folder. The revised global year filter was tested in Chromium against the bundled CSVs, including multi-year totals, forecast-only selection, filtered exports, and unavailable test-year states. Local-file navigation is restricted in the test environment; embedded HTML was tested directly. Dependency versions may cause small differences in results. Verify local execution on your own computer. The previous 2019 report must be updated to use the new split, results, forecast methodology and limitations. Disclose LLM assistance in the report and video as required by the course.
+---
 
-### Allocation what-if edition
+## References
 
-The what-if workspace is an optional dashboard-only rule-based simulation; it is not a new ML model, inventory optimizer or proof of realized operational improvement. All original model, forecasting, data and result files were preserved. The dashboard was rebuilt and exercised in Chromium using the embedded HTML, including forecast and historical scenarios, dependent period selection, quantity edits, current/revised toggle, action application, reset, and all four tabs. Desktop viewports of 1280×720, 1366×768 and 1440×900 were checked for absence of page-level scrolling. Direct `file://` navigation is blocked in the test environment; verify on your local machine.
+- Bishop, C. M. — Pattern Recognition and Machine Learning.
+- Zou, H. & Hastie, T. — Regularization and Variable Selection via the Elastic Net.
+- Cortes, C. & Vapnik, V. — Support-Vector Networks.
+- Breiman, L. — Random Forests.
+- Hyndman, R. J. & Athanasopoulos, G. — Forecasting: Principles and Practice.
+- [Scikit-Learn Documentation](https://scikit-learn.org/stable/)
+
+## Author
+
+**Amisha**
+
+Project interests: Machine Learning, Applied Optimization, Pharmaceutical Analytics, Risk Modeling, and Business Intelligence.
+
+The project concept, analytical objectives, experimental structure, and business logic were independently developed. Generative AI assisted with implementation, debugging, dashboard development, and documentation refinement.
+
+---
+
+*Turning predictive analytics into informed business decisions.*
