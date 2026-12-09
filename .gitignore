@@ -1,0 +1,20 @@
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Temporary and private files
+.DS_Store
+.env
+*.zip
+
+# Academic submission documents
+AI Usage Disclosure.pdf
+Project Report.pdf
+Project Summary.pdf
+
+# Academic Word documents
+documentation/*.docx
+# Exclude academic Word documents
+documentation/*.docx
