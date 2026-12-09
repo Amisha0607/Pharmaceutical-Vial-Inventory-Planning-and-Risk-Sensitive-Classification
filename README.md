@@ -8,7 +8,7 @@
 ![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)
 ![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-222222?style=for-the-badge&logo=github&logoColor=white)
 
-[**Live Interactive Dashboard**](https://amisha0607.github.io/Pharmaceutical-Vial-Inventory-Planning-and-Risk-Sensitive-Classification/dashboard/)
+[**Live Interactive Dashboard**]([Live Interactive Dashboard](https://amisha0607.github.io/Pharmaceutical-Vial-Inventory-Planning-and-Risk-Sensitive-Classification/dashboard/))
 
 ---
 
